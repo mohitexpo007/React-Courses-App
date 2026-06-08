@@ -1,12 +1,20 @@
 
 
-function Filter({ filterData }){
+function Filter({ filterData , category, setCategory}){
+  function filterhandeler(title){
+    setCategory(title);
+  }
   return(
-    <div>
+    <div className="w-11/12 flex flex-wrap max-w-max space-x-4 gap-y-4 mx-auto py-4 justify-center">
       {
-        filterData.map((value)=>{
+        filterData.map((data)=>{
           return (
-            <button>{value.title}</button>
+            <button onClick={()=>{filterhandeler(data.title)}} className={`text-lg px-2 py-1 rounded-md font-medium
+text-white bg-black hover:bg-opacity-50 border-2 transition-all duration-300
+${category === data.title ?
+  "bg-opacity-60 border-white" :
+  "bg-opacity-40 border-transparent"
+}`}>{data.title}</button>
           )
         })
       }
